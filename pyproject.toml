@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "blender-python-cookbook"
+version = "0.1.0"
+description = "Practical Blender Python (bpy) cookbook — create objects, animate, batch render, generate ML datasets"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0", "ruff>=0.4.0", "mypy>=1.9.0"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["recipes", "utils"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
